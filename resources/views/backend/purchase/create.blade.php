@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'Product Purchase')
+@section('title', 'Compra de Productos')
 
 @section('content')
 </div>

@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'Currency')
+@section('title', 'Monedas')
 
 @section('content')
 <div class="card">
@@ -9,7 +9,7 @@
   <div class="mt-n5 mb-3 d-flex justify-content-end">
     <a href="{{ route('backend.admin.currencies.create') }}" class="btn bg-gradient-primary">
       <i class="fas fa-plus-circle"></i>
-      Add New
+      Agregar Nueva
     </a>
   </div>
   @endcan
@@ -21,14 +21,14 @@
             <thead>
               <tr>
                 <th data-orderable="false">#</th>
-                <th>Name</th>
-                <th>Code</th>
-                <th>Symbol</th>
-                <th data-orderable="false">Action</th>
+                <th>Nombre</th>
+                <th>Código</th>
+                <th>Símbolo</th>
+                <th data-orderable="false">Acciones</th>
               </tr>
             </thead>
           </table>
-          <!-- Pagination Links -->
+          <!-- Enlaces de Paginación -->
         </div>
       </div>
     </div>
@@ -37,7 +37,6 @@
 @endsection
 
 @push('script')
-
 <script type="text/javascript">
   $(function() {
     let table = $('#datatables').DataTable({
@@ -50,27 +49,12 @@
       ajax: {
         url: "{{ route('backend.admin.currencies.index') }}"
       },
-
-      columns: [{
-          data: 'DT_RowIndex',
-          name: 'DT_RowIndex'
-        },
-        {
-          data: 'name',
-          name: 'name'
-        },
-        {
-          data: 'code',
-          name: 'code'
-        },
-        {
-          data: 'symbol',
-          name: 'symbol'
-        },
-        {
-          data: 'action',
-          name: 'action'
-        },
+      columns: [
+        { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+        { data: 'name', name: 'name' },
+        { data: 'code', name: 'code' },
+        { data: 'symbol', name: 'symbol' },
+        { data: 'action', name: 'action' },
       ]
     });
   });

@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'Create Customer')
+@section('title', 'Crear Cliente')
 
 @section('content')
 <div class="card">
@@ -12,39 +12,39 @@
         <div class="row">
           <div class="mb-3 col-md-6">
             <label for="title" class="form-label">
-              Name
+              Nombre
               <span class="text-danger">*</span>
             </label>
-            <input type="text" class="form-control" placeholder="Enter title" name="name"
+            <input type="text" class="form-control" placeholder="Ingresa el nombre" name="name"
               value="{{ old('name') }}" required>
           </div>
           <div class="mb-3 col-md-6">
             <label for="title" class="form-label">
-              Phone
+              Teléfono
               <span class="text-danger">*</span>
             </label>
-            <input type="text" class="form-control" placeholder="Enter phone" name="phone"
+            <input type="text" class="form-control" placeholder="Ingresa el teléfono" name="phone"
               value="{{ old('phone') }}" required>
           </div>
           <div class="mb-3 col-md-6">
             <label for="title" class="form-label">
-              Address
+              Dirección
             </label>
-            <input type="text" class="form-control" placeholder="Enter Address" name="address"
-              value="{{ old('Address') }}">
+            <input type="text" class="form-control" placeholder="Ingresa la dirección" name="address"
+              value="{{ old('address') }}">
           </div>
         </div>
         <div class="row">
           <div class="col-md-6">
-            <button type="submit" class="btn bg-gradient-primary">Create</button>
+            <button type="submit" class="btn bg-gradient-primary">Crear</button>
           </div>
         </div>
       </div>
-      <!-- /.card-body -->
     </form>
   </div>
 </div>
 @endsection
+
 @push('script')
 <script>
 </script>

@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', $role->name . ' Role Permission')
+@section('title', $role->name . ' - Permisos del Rol')
 
 @section('content')
 @can('role_view')
@@ -34,8 +34,7 @@
                                 }
                                 ?>
 
-                                <div
-                                    class="custom-control custom-switch custom-switch-off-danger custom-switch-on-success">
+                                <div class="custom-control custom-switch custom-switch-off-danger custom-switch-on-success">
                                     <input type="checkbox" class="custom-control-input"
                                         id="customSwitch{{ $data->id }}" name="permissions[]"
                                         value="{{ $data->name }}"
@@ -52,7 +51,7 @@
                     </tbody>
                 </table>
                 <div class="text-center mb-3">
-                    <button type="submit" class="btn bg-gradient-primary w-25"> Submit </button>
+                    <button type="submit" class="btn bg-gradient-primary w-25"> Guardar </button>
                 </div>
             </form>
         </div>

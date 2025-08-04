@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'Create Customer')
+@section('title', 'Editar Cliente'')
 
 @section('content')
 <div class="card">
@@ -12,30 +12,30 @@
       <div class="card-body row">
         <div class="mb-3 col-md-6">
           <label for="title" class="form-label">
-            Name
+            Nombre
             <span class="text-danger">*</span>
           </label>
-          <input type="text" class="form-control" placeholder="Enter title" name="name"
+          <input type="text" class="form-control" placeholder="Ingrese el nombre" name="name"
             value="{{ $customer->name }}" required>
         </div>
         <div class="mb-3 col-md-6">
           <label for="title" class="form-label">
-            Phone
+          Teléfono
             <span class="text-danger">*</span>
           </label>
-          <input type="text" class="form-control" placeholder="Enter phone" name="phone"
+          <input type="text" class="form-control" placeholder="Ingrese el teléfono" name="phone"
             value="{{ $customer->phone }}" required>
         </div>
         <div class="mb-3 col-md-6">
           <label for="title" class="form-label">
-            Address
+          Dirección
           </label>
-          <input type="text" class="form-control" placeholder="Enter Address" name="address"
+          <input type="text" class="form-control" placeholder="Ingrese la dirección" name="address"
             value="{{ $customer->address }}">
         </div>
       </div>
       <!-- /.card-body -->
-      <button type="submit" class="btn btn-block bg-gradient-primary">Update</button>
+      <button type="submit" class="btn btn-block bg-gradient-primary">Actualizar</button>
     </form>
   </div>
 </div>

@@ -1,15 +1,15 @@
 @extends('backend.master')
 
-@section('title', 'Customers')
+@section('title', 'Clientes')
 
 @section('content')
 <div class="card">
   <div class="card-body p-2 p-md-4 pt-0">
     <div class="row invoice-info">
       <div class="col-sm-4 invoice-col">
-        Supplier
+      Proveedor
         <address>
-          <strong>Name: {{ $purchase->supplier->name }}</strong><br>
+          <strong>Nombre: {{ $purchase->supplier->name }}</strong><br>
         </address>
       </div>
     </div>
@@ -20,13 +20,13 @@
             <thead>
               <tr>
                 <th data-orderable="false">#</th>
-                <th>Product</th>
-                <th>Purchase Price{{currency()->symbol??''}}</th>
+                <th>Producto</th>
+                <th>Precio de Compra{{currency()->symbol??''}}</th>
                 <th>
-                  Quantity
+                  Cantidad
                 </th>
                 <th>
-                  Sub Total{{currency()->symbol??''}}
+                  Subtotal{{currency()->symbol??''}}
                 </th>
               </tr>
             </thead>
@@ -65,15 +65,15 @@
               <td class="text-right">{{number_format($purchase->sub_total,2,'.',',')}}</td>
             </tr>
             <tr>
-              <th>Tax:</th>
+              <th>Impuesto:</th>
               <td class="text-right">{{number_format($purchase->tax,2,'.',',')}}</td>
             </tr>
             <tr>
-              <th>Discount:</th>
+              <th>Descuento:</th>
               <td class="text-right">{{number_format($purchase->discount_value,2,'.',',')}}</td>
             </tr>
             <tr>
-              <th>Shipping:</th>
+              <th>Envío:</th>
               <td class="text-right">{{number_format($purchase->shipping,2,'.',',')}}</td>
             </tr>
             <tr>

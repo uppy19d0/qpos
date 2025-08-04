@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'categories')
+@section('title', 'Categorías')
 
 @section('content')
 <div class="card">
@@ -9,10 +9,11 @@
   <div class="mt-n5 mb-3 d-flex justify-content-end">
     <a href="{{ route('backend.admin.categories.create') }}" class="btn bg-gradient-primary">
       <i class="fas fa-plus-circle"></i>
-      Add New
+      Agregar nueva
     </a>
   </div>
   @endcan
+
   <div class="card-body p-2 p-md-4 pt-0">
     <div class="row g-4">
       <div class="col-md-12">
@@ -22,9 +23,9 @@
               <tr>
                 <th data-orderable="false">#</th>
                 <th></th>
-                <th>Name</th>
-                <th>Status</th>
-                <th data-orderable="false">Action</th>
+                <th>Nombre</th>
+                <th>Estado</th>
+                <th data-orderable="false">Acción</th>
               </tr>
             </thead>
           </table>
@@ -42,34 +43,20 @@
       processing: true,
       serverSide: true,
       ordering: true,
-      order: [
-        [1, 'asc']
-      ],
+      order: [[1, 'asc']],
       ajax: {
         url: "{{ route('backend.admin.categories.index') }}"
       },
-
-      columns: [{
-          data: 'DT_RowIndex',
-          name: 'DT_RowIndex'
-        },
-        {
-          data: 'image',
-          name: 'image'
-        },
-        {
-          data: 'name',
-          name: 'name'
-        },
-        {
-          data: 'status',
-          name: 'status'
-        },
-        {
-          data: 'action',
-          name: 'action'
-        },
-      ]
+      columns: [
+        { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+        { data: 'image', name: 'image' },
+        { data: 'name', name: 'name' },
+        { data: 'status', name: 'status' },
+        { data: 'action', name: 'action' },
+      ],
+      language: {
+        url: "//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json"
+      }
     });
   });
 </script>

@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'Create Supplier')
+@section('title', 'Crear Proveedor')
 
 @section('content')
 <div class="card">
@@ -11,32 +11,32 @@
       <div class="card-body">
         <div class="row">
           <div class="mb-3 col-md-6">
-            <label for="title" class="form-label">
-              Name
+            <label for="name" class="form-label">
+              Nombre
               <span class="text-danger">*</span>
             </label>
-            <input type="text" class="form-control" placeholder="Enter title" name="name"
+            <input type="text" class="form-control" placeholder="Ingrese el nombre" name="name"
               value="{{ old('name') }}" required>
           </div>
           <div class="mb-3 col-md-6">
-            <label for="title" class="form-label">
-              Phone
+            <label for="phone" class="form-label">
+              Teléfono
               <span class="text-danger">*</span>
             </label>
-            <input type="text" class="form-control" placeholder="Enter phone" name="phone"
+            <input type="text" class="form-control" placeholder="Ingrese el teléfono" name="phone"
               value="{{ old('phone') }}" required>
           </div>
           <div class="mb-3 col-md-6">
-            <label for="title" class="form-label">
-              Address
+            <label for="address" class="form-label">
+              Dirección
             </label>
-            <input type="text" class="form-control" placeholder="Enter Address" name="address"
-              value="{{ old('Address') }}">
+            <input type="text" class="form-control" placeholder="Ingrese la dirección" name="address"
+              value="{{ old('address') }}">
           </div>
         </div>
         <div class="row">
           <div class="col-md-6">
-            <button type="submit" class="btn btn-md bg-gradient-primary">Create</button>
+            <button type="submit" class="btn btn-md bg-gradient-primary">Crear</button>
           </div>
         </div>
       </div>
@@ -45,6 +45,7 @@
   </div>
 </div>
 @endsection
+
 @push('script')
 <script>
 </script>

@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'Sale')
+@section('title', 'Ventas')
 
 @section('content')
 <div class="card">
@@ -12,16 +12,16 @@
             <thead>
               <tr>
                 <th data-orderable="false">#</th>
-                <th>SaleId</th>
-                <th>Customer</th>
-                <th>Item</th>
-                <th>Sub Total {{currency()->symbol??''}}</th>
-                <th>Discount {{currency()->symbol??''}}</th>
-                <th>Total {{currency()->symbol??''}}</th>
-                <th>Paid {{currency()->symbol??''}}</th>
-                <th>Due {{currency()->symbol??''}}</th>
-                <th>Status</th>
-                <th data-orderable="false">Action</th>
+                <th>ID Venta</th>
+                <th>Cliente</th>
+                <th>Artículo</th>
+                <th>Subtotal {{ currency()->symbol ?? '' }}</th>
+                <th>Descuento {{ currency()->symbol ?? '' }}</th>
+                <th>Total {{ currency()->symbol ?? '' }}</th>
+                <th>Pagado {{ currency()->symbol ?? '' }}</th>
+                <th>Pendiente {{ currency()->symbol ?? '' }}</th>
+                <th>Estado</th>
+                <th data-orderable="false">Acción</th>
               </tr>
             </thead>
           </table>
@@ -33,65 +33,32 @@
 @endsection
 
 @push('script')
-
 <script type="text/javascript">
   $(function() {
     let table = $('#datatables').DataTable({
       processing: true,
       serverSide: true,
       ordering: true,
-      order: [
-        [1, 'desc']
-      ],
+      order: [[1, 'desc']],
       ajax: {
         url: "{{ route('backend.admin.orders.index') }}"
       },
-
-      columns: [{
-          data: 'DT_RowIndex',
-          name: 'DT_RowIndex'
-        },
-        {
-          data: 'saleId',
-          name: 'saleId'
-        },
-        {
-          data: 'customer',
-          name: 'customer'
-        },
-        {
-          data: 'item',
-          name: 'item'
-        },
-        {
-          data: 'sub_total',
-          name: 'sub_total'
-        },
-        {
-          data: 'discount',
-          name: 'discount'
-        },
-        {
-          data: 'total',
-          name: 'total'
-        }, 
-         {
-          data: 'paid',
-          name: 'paid'
-        },
-         {
-          data: 'due',
-          name: 'due'
-        },
-        {
-          data: 'status',
-          name: 'status'
-        },
-        {
-          data: 'action',
-          name: 'action'
-        },
-      ]
+      columns: [
+        { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+        { data: 'saleId', name: 'saleId' },
+        { data: 'customer', name: 'customer' },
+        { data: 'item', name: 'item' },
+        { data: 'sub_total', name: 'sub_total' },
+        { data: 'discount', name: 'discount' },
+        { data: 'total', name: 'total' },
+        { data: 'paid', name: 'paid' },
+        { data: 'due', name: 'due' },
+        { data: 'status', name: 'status' },
+        { data: 'action', name: 'action' }
+      ],
+      language: {
+        url: "//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json"
+      }
     });
   });
 </script>

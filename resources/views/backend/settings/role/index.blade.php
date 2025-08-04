@@ -8,7 +8,7 @@
         @can('role_create')
         <button class="btn bg-gradient-primary" data-toggle="modal" data-target="#roleModal">
             <i class="fas fa-plus-circle"></i>
-            Add New
+            Agregar nuevo
         </button>
         @endcan
         <!-- Modal -->
@@ -19,21 +19,21 @@
                     <div class="modal-header">
                         <h5 class="modal-title" id="exampleModalLabel">
                             <i class="fas fa-plus-circle"></i>
-                            Add new role
+                            Agregar nuevo rol
                         </h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
                     <div class="modal-body">
                         <div class="form-group">
-                            {!! Form::label('name', 'Name') !!}
-                            {!! Form::text('name', null, ['class' => 'form-control', 'placeholder' => 'Role Name']) !!}
+                            {!! Form::label('name', 'Nombre') !!}
+                            {!! Form::text('name', null, ['class' => 'form-control', 'placeholder' => 'Nombre del rol']) !!}
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn bg-gradient-secondary" data-dismiss="modal">Close</button>
-                        <button class="btn bg-gradient-primary">Submit</button>
+                        <button type="button" class="btn bg-gradient-secondary" data-dismiss="modal">Cerrar</button>
+                        <button class="btn bg-gradient-primary">Guardar</button>
                     </div>
                 </div>
                 {!! Form::close() !!}
@@ -46,8 +46,8 @@
                 <table class="table table-bordered table-striped table-hover">
                     <thead>
                         <tr>
-                            <th>Name</th>
-                            <th class="text-center">Actions</th>
+                            <th>Nombre</th>
+                            <th class="text-center">Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -56,26 +56,26 @@
                             <td> {{ $role->name }} </td>
                             <td>
                                 <div class="text-center">
-                                    <a title="Permission Setup"
+                                    <a title="Configuración de permisos"
                                         href="{{ route('backend.admin.roles.show', $role->id) }}" type="button"
                                         class="btn btn-dark btn-xs">
                                         <i class="fas fa-cog"></i>
                                     </a>
                                     @if ($role->id != 1)
-                                    <button title="Edit Role" type="button" class="btn bg-gradient-primary btn-xs"
+                                    <button title="Editar rol" type="button" class="btn bg-gradient-primary btn-xs"
                                         data-toggle="modal" data-target="#editRole-{{ $role->id }}">
                                         <i class="fas fa-pencil-alt"></i>
                                     </button>
-                                    <a title="Delete Role"
+                                    <a title="Eliminar rol"
                                         href="{{ route('backend.admin.roles.delete', $role->id) }}"
                                         type="button" class="btn btn-danger btn-xs"
-                                        onclick="return confirm('Are you sure ?')">
+                                        onclick="return confirm('¿Estás seguro de eliminar este rol?')">
                                         <i class="fas fa-trash-alt"></i>
                                     </a>
                                     @endif
                                 </div>
 
-                                <!-- Modal -->
+                                <!-- Modal de edición -->
                                 <div class="modal fade" id="editRole-{{ $role->id }}" tabindex="-1"
                                     aria-labelledby="exampleModalLabel" aria-hidden="true">
                                     <div class="modal-dialog">
@@ -84,26 +84,26 @@
                                             <div class="modal-header">
                                                 <h5 class="modal-title fs-5" id="exampleModalLabel">
                                                     <i class="fas fa-pencil-alt"></i>
-                                                    Edit Role
+                                                    Editar rol
                                                 </h5>
                                                 <button type="button" class="close" data-dismiss="modal"
-                                                    aria-label="Close">
+                                                    aria-label="Cerrar">
                                                     <span aria-hidden="true">&times;</span>
                                                 </button>
                                             </div>
                                             <div class="modal-body">
                                                 <div class="form-group">
-                                                    <label class="control-label">Name:</label>
-                                                    {!! Form::text('name', $role->name, ['class' => 'form-control', 'placeholder' => 'Role Name']) !!}
+                                                    <label class="control-label">Nombre:</label>
+                                                    {!! Form::text('name', $role->name, ['class' => 'form-control', 'placeholder' => 'Nombre del rol']) !!}
                                                 </div>
                                             </div>
                                             <div class="modal-footer">
                                                 <button type="button" class="btn bg-gradient-secondary"
                                                     data-dismiss="modal">
-                                                    Close
+                                                    Cerrar
                                                 </button>
                                                 <button type="submit" class="btn bg-gradient-primary">
-                                                    Save changes
+                                                    Guardar cambios
                                                 </button>
                                             </div>
                                         </div>

@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'Sale Report')
+@section('title', 'Reporte de Ventas')
 
 @section('content')
 <div class="card">
@@ -8,7 +8,7 @@
     <div class="form-group">
       <div class="input-group">
         <button type="button" class="btn btn-default float-right" id="daterange-btn">
-          <i class="far fa-calendar-alt"></i> Filter by date
+          <i class="far fa-calendar-alt"></i> Filtrar por fecha
           <i class="fas fa-caret-down"></i>
         </button>
       </div>
@@ -26,7 +26,7 @@
               <!-- /.col -->
               <div class="col-sm-4">
                 <address>
-                  <strong>Sale Summery ({{$start_date}} - {{$end_date}})</strong><br>
+                  <strong>Resumen de Ventas ({{$start_date}} - {{$end_date}})</strong><br>
                 </address>
               </div>
               <!-- /.col -->
@@ -46,19 +46,19 @@
                       <td class="text-right">{{currency()->symbol??''}} {{number_format($sub_total,2)}}</td>
                     </tr>
                     <tr>
-                      <th>Total Discount:</th>
+                      <th>Descuento Total:</th>
                       <td class="text-right">{{currency()->symbol??''}} {{number_format($discount,2)}}</td>
                     </tr>
                     <tr>
-                      <th>Total Sold:</th>
+                      <th>Total Vendido:</th>
                       <td class="text-right">{{currency()->symbol??''}} {{number_format($total,2)}}</td>
                     </tr>
                     <tr>
-                      <th>Customer Paid:</th>
+                      <th>Total Pagado por el Cliente:</th>
                       <td class="text-right">{{currency()->symbol??''}} {{number_format($paid,2)}}</td>
                     </tr>
                     <tr>
-                      <th>Customer Due:</th>
+                      <th>Total Pendiente del Cliente:</th>
                       <td class="text-right">{{currency()->symbol??''}} {{number_format($due,2)}}</td>
                     </tr>
                   </table>
@@ -69,7 +69,7 @@
             <!-- /.row -->
             <div class="row no-print">
               <div class="col-12">
-                <button type="button" onclick="window.print()" class="btn btn-success float-right"><i class="fas fa-print"></i> Print</a>
+                <button type="button" onclick="window.print()" class="btn btn-success float-right"><i class="fas fa-print"></i> Imprimir</a>
                 </button>
               </div>
             </div>
@@ -99,12 +99,12 @@
     //Date range as a button
     $('#daterange-btn').daterangepicker({
         ranges: {
-          'Today': [moment(), moment()],
-          'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-          'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-          'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-          'This Month': [moment().startOf('month'), moment().endOf('month')],
-          'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+          'Hoy': [moment(), moment()],
+          'Ayer': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+          'Últimos 7 días': [moment().subtract(6, 'days'), moment()],
+          'Últimos 30 días': [moment().subtract(29, 'days'), moment()],
+          'Este mes': [moment().startOf('month'), moment().endOf('month')],
+          'Mes pasado': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
         },
         startDate: moment(startDate, "YYYY-MM-DD"),
         endDate: moment(endDate, "YYYY-MM-DD")

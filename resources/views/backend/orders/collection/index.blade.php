@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'Transactions Sale #'.$order->id)
+@section('title', 'Transacciones Venta #'.$order->id)
 
 @section('content')
 <div class="card">
@@ -12,28 +12,28 @@
             <thead>
               <tr>
                 <th data-orderable="false">#</th>
-                <th>TransactionId</th>
-                <th>Amount {{currency()->symbol??''}}</th>
-                <th>Paid By</th>
-                <th>Created</th>
+                <th>ID Transacción</th>
+                <th>Monto {{ currency()->symbol ?? '' }}</th>
+                <th>Pagado por</th>
+                <th>Fecha</th>
                 <th></th>
               </tr>
             </thead>
             <tbody>
               @forelse($order->transactions as $index => $transaction)
               <tr>
-                <td>{{ $index + 1}}</td>
-                <td>#{{$transaction->id}}</td>
-                <td>{{number_format($transaction->amount,2,'.',',')}}</td>
-                <td>{{$transaction->paid_by}}</td>
-                <td>{{ $transaction->created_at->format('M-d Y, h:i A') }}</td>
+                <td>{{ $index + 1 }}</td>
+                <td>#{{ $transaction->id }}</td>
+                <td>{{ number_format($transaction->amount, 2, '.', ',') }}</td>
+                <td>{{ $transaction->paid_by }}</td>
+                <td>{{ $transaction->created_at->format('d M Y, h:i A') }}</td>
                 <td>
-                  <a class="btn btn-success btn-sm" href="{{route('backend.admin.collectionInvoice',$transaction->id)}}">Invoice</a>
+                  <a class="btn btn-success btn-sm" href="{{ route('backend.admin.collectionInvoice', $transaction->id) }}">Factura</a>
                 </td>
               </tr>
               @empty
               <tr>
-                <td colspan="5" class="text-center">No transaction found.</td>
+                <td colspan="6" class="text-center">No se encontraron transacciones.</td>
               </tr>
               @endforelse
             </tbody>

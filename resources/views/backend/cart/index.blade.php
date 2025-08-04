@@ -1,31 +1,32 @@
 @extends('backend.master')
-@section('title', 'Pos')
+@section('title', 'Punto de Venta')
 @section('content')
 <div id="cart"></div>
+
 @push('style')
 <style>
     .products-card-container {
         max-height: 400px;
-        /* Set a fixed height for the container */
+        /* Altura fija del contenedor */
         overflow-y: auto;
-        /* Enable vertical scrolling */
+        /* Habilitar desplazamiento vertical */
         overflow-x: hidden;
-        /* Hide horizontal scrolling */
+        /* Ocultar desplazamiento horizontal */
         border: 1px solid #ddd;
-        /* Optional: add a border for better visibility */
+        /* Borde opcional para visibilidad */
         padding: 10px;
-        /* Optional: add some padding */
+        /* Añadir espacio interno */
     }
 
     .product-name {
         margin-bottom: 0;
-        /* Remove default bottom margin */
+        /* Eliminar margen inferior predeterminado */
         font-weight: bold;
-        /* Make the name bold */
+        /* Texto en negrita */
         overflow: hidden;
-        /* Hide any overflow */
+        /* Ocultar desbordamiento */
         white-space: normal;
-        /* Allow wrapping */
+        /* Permitir ajuste de línea */
         text-overflow: ellipsis;
     }
 
@@ -38,33 +39,32 @@
 
     .loading-more {
         text-align: center;
-        /* Center the loading message */
+        /* Centrar texto */
         padding: 10px;
-        /* Add some padding */
+        /* Espaciado */
         font-weight: bold;
-        /* Make the text bold */
+        /* Texto en negrita */
     }
 
     .responsive-table {
         height: 100%;
         overflow-y: scroll;
-
     }
 
     .qty {
-        /* Hides the default number input spinner */
+        /* Oculta las flechas de los campos numéricos */
         -moz-appearance: textfield;
         /* Firefox */
         -webkit-appearance: none;
         /* Chrome/Safari */
         appearance: none;
-        /* Standard */
+        /* Estándar */
     }
 
     .qty::-webkit-inner-spin-button,
     .qty::-webkit-outer-spin-button {
         display: none;
-        /* Hides the spin buttons */
+        /* Oculta los botones de incremento */
     }
 </style>
 @endpush

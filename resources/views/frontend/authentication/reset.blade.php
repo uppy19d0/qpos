@@ -1,31 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
-        Reset Password | {{ readConfig('site_name') }}
+        Restablecer Contraseña | {{ readConfig('site_name') }}
     </title>
-    <!-- FAVICON ICON -->
+    <!-- ÍCONO FAVICON -->
     <link rel="shortcut icon" href="{{ assetImage(readconfig('site_logo')) }}" type="image/svg+xml">
-    <!-- BACK-TOP CSS -->
+    <!-- CSS VOLVER ARRIBA -->
     <link rel="stylesheet" href="{{ asset('assets/css/back-top/backToTop.css') }}">
     <!-- BOOTSTRAP CSS (5.3) -->
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap/bootstrap.min.css') }}">
-    <!-- APP-CSS -->
+    <!-- CSS PRINCIPAL -->
     <link rel="stylesheet" href="{{ asset('assets/css/style.min.css') }}">
 </head>
 
 <body>
     <x-simple-alert />
 
-    <!-- AUTHENTICATION-START (LOGIN) -->
+    <!-- INICIO DE AUTENTICACIÓN -->
     <section class="authentications">
         <div class="left-content">
-            <figure class="">
-                <img src="{{ asset('assets/images/authentication/login.svg') }}" alt="register image ">
+            <figure>
+                <img src="{{ asset('assets/images/authentication/login.svg') }}" alt="imagen de restablecimiento">
             </figure>
         </div>
         <div class="right-content">
@@ -33,10 +33,10 @@
                 @csrf
                 <div class="authentication-form-header">
                     <a href="{{ route('frontend.home') }}" class="logo">
-                        <img src="{{ assetImage(readconfig('site_logo')) }}" width="200px" alt="brand-logo">
+                        <img src="{{ assetImage(readconfig('site_logo')) }}" width="200px" alt="logo de la marca">
                     </a>
-                    <h3 class="form-title">Password Reset</h3>
-                    <p class="form-des">Please enter the code we emailed you.</p>
+                    <h3 class="form-title">Restablecer Contraseña</h3>
+                    <p class="form-des">Por favor, ingresa el código que te enviamos por correo.</p>
                 </div>
                 <div class="authentication-form-content">
                     <div class="row g-4">
@@ -52,30 +52,27 @@
 
                         <div class="col-12">
                             <div class="form-group">
-                                <button type="submit" class="create-account-btn w-100">Continue</button>
+                                <button type="submit" class="create-account-btn w-100">Continuar</button>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="authentication-form-footer">
-                    <p>Didn’t receive the email? Click to <a href="{{ route('resend.otp') }}">resend </a></p>
-                    <p>Back to <a href="{{ route('login') }}">Log in </a></p>
+                    <p>¿No recibiste el correo? Haz clic para <a href="{{ route('resend.otp') }}">reenviar</a></p>
+                    <p>Volver a <a href="{{ route('login') }}">Iniciar sesión</a></p>
                 </div>
             </form>
         </div>
     </section>
-    <!-- AUTHENTICATION-END -->
+    <!-- FIN DE AUTENTICACIÓN -->
 
-
-    <!-- BOOTSTRAP JS (5.3) -->
+    <!-- SCRIPTS -->
     <script src="{{ asset('assets/js/bootstrap/bootstrap.bundle.min.js') }}"></script>
-    <!-- BOOTSTRAP-TOOLTIP -->
     <script src="{{ asset('assets/js/tooltip/tooltip.js') }}"></script>
-    <!-- BACK-TOP JS -->
     <script src="{{ asset('assets/js/back-top/backToTop.js') }}"></script>
     <script src="{{ asset('assets/js/back-top/backtop.js') }}"></script>
-    <!-- COPYRIGHT JS -->
     <script src="{{ asset('assets/js/copyright/copyright.js') }}"></script>
+
     <script>
         const otpInputs = document.querySelectorAll('.otp-container input[type="text"]');
 

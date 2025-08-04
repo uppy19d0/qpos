@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'Units')
+@section('title', 'Unidades')
 
 @section('content')
 <div class="card">
@@ -8,7 +8,7 @@
   <div class="mt-n5 mb-3 d-flex justify-content-end">
     <a href="{{ route('backend.admin.units.create') }}" class="btn bg-gradient-primary">
       <i class="fas fa-plus-circle"></i>
-      Add New
+      Agregar Nueva
     </a>
   </div>
   @endcan
@@ -20,13 +20,13 @@
             <thead>
               <tr>
                 <th data-orderable="false">#</th>
-                <th>Title</th>
-                <th>Short Name</th>
-                <th data-orderable="false">Action</th>
+                <th>Título</th>
+                <th>Nombre Corto</th>
+                <th data-orderable="false">Acciones</th>
               </tr>
             </thead>
           </table>
-          <!-- Pagination Links -->
+          <!-- Enlaces de paginación -->
         </div>
       </div>
     </div>
@@ -35,21 +35,18 @@
 @endsection
 
 @push('script')
-
 <script type="text/javascript">
   $(function() {
     let table = $('#datatables').DataTable({
       processing: true,
       serverSide: true,
       ordering: true,
-      order: [
-        [1, 'asc']
-      ],
+      order: [[1, 'asc']],
       ajax: {
         url: "{{ route('backend.admin.units.index') }}"
       },
-
-      columns: [{
+      columns: [
+        {
           data: 'DT_RowIndex',
           name: 'DT_RowIndex'
         },

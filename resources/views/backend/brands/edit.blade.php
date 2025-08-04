@@ -1,11 +1,11 @@
 @extends('backend.master')
 
-@section('title', 'Update Brand')
+@section('title', 'Actualizar Marca')
 
 @section('content')
 <div class="card">
   <div class="card-body">
-    <form action="{{ route('backend.admin.brands.update',$brand->id) }}" method="post" class="accountForm"
+    <form action="{{ route('backend.admin.brands.update', $brand->id) }}" method="post" class="accountForm"
       enctype="multipart/form-data">
       @csrf
       @method('PUT')
@@ -13,24 +13,24 @@
         <div class="row">
           <div class="mb-3 col-md-6">
             <label for="title" class="form-label">
-              Name
+              Nombre
               <span class="text-danger">*</span>
             </label>
-            <input type="text" class="form-control" placeholder="Enter title" name="name"
+            <input type="text" class="form-control" placeholder="Ingresa el nombre" name="name"
               value="{{ old('name', $brand->name) }}" required>
           </div>
           <div class="mb-3 col-md-6">
             <label for="thumbnailInput" class="form-label">
-              Image
+              Imagen
             </label>
             <div class="image-upload-container" id="imageUploadContainer">
               <input type="file" class="form-control" name="brand_image" id="thumbnailInput" accept="image/*" style="display: none;">
               <div class="thumb-preview" id="thumbPreviewContainer">
-                <img src="{{ asset('storage/' . $brand->image) }}" alt="Thumbnail Preview"
+                <img src="{{ asset('storage/' . $brand->image) }}" alt="Vista previa de imagen"
                   class="img-thumbnail" id="thumbnailPreview" onerror="this.onerror=null; this.src='{{ asset('assets/images/no-image.png') }}'">
                 <div class="upload-text d-none">
                   <i class="fas fa-plus-circle"></i>
-                  <span>Upload Image</span>
+                  <span>Subir imagen</span>
                 </div>
               </div>
             </div>
@@ -38,9 +38,9 @@
 
           <div class="mb-3 col-md-12">
             <label for="description" class="form-label">
-              Description
+              Descripción
             </label>
-            <textarea class="form-control" placeholder="Enter description" name="description">{{ old('description',$brand->description) }}</textarea>
+            <textarea class="form-control" placeholder="Ingresa la descripción" name="description">{{ old('description', $brand->description) }}</textarea>
           </div>
           <div class="mb-3 col-md-12">
             <div class="form-switch px-4">
@@ -48,14 +48,14 @@
               <input class="form-check-input" type="checkbox" name="status" id="active"
                 value="1" @if($brand->status==1) checked @endif>
               <label class="form-check-label" for="active">
-                Active
+                Activo
               </label>
             </div>
           </div>
         </div>
         <div class="row">
           <div class="col-md-6">
-            <button type="submit" class="btn bg-gradient-primary">Update</button>
+            <button type="submit" class="btn bg-gradient-primary">Actualizar</button>
           </div>
         </div>
       </div>
@@ -63,6 +63,7 @@
   </div>
 </div>
 @endsection
+
 @push('script')
 <script src="{{ asset('js/image-field.js') }}"></script>
 @endpush

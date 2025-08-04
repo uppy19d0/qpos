@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'Update Product')
+@section('title', 'Actualizar Producto')
 
 @section('content')
 <div class="card">
@@ -13,27 +13,27 @@
         <div class="row">
           <div class="mb-3 col-md-6">
             <label for="title" class="form-label">
-              Name
+              Nombre
               <span class="text-danger">*</span>
             </label>
-            <input type="text" class="form-control" placeholder="Enter title" name="name"
+            <input type="text" class="form-control" placeholder="Ingrese el nombre" name="name"
               value="{{ old('name', $product->name) }}" required>
           </div>
           <div class="mb-3 col-md-6">
             <label for="sku" class="form-label">
-              Sku
+              Codigo SKU
               <span class="text-danger">*</span>
             </label>
-            <input type="text" class="form-control" placeholder="Enter sku" name="sku"
+            <input type="text" class="form-control" placeholder="Ingrese el SKU" name="sku"
               value="{{ old('sku',$product->sku)}}" required>
           </div>
           <div class="mb-3 col-md-6">
             <label for="brand_id" class="form-label">
-              Brand
+              Marca
               <span class="text-danger">*</span>
             </label>
             <select class="form-control select2" style="width: 100%;" name="brand_id" required>
-              <option value="">Select Brand</option>
+              <option value="">Seleccione una marca</option>
               @foreach ($brands as $item)
               <option value={{ $item->id }}
                 {{ $product->brand_id == $item->id ? 'selected' : '' }}>
@@ -44,11 +44,11 @@
           </div>
           <div class="mb-3 col-md-6">
             <label for="category_id" class="form-label">
-              Category
+              Categoría
               <span class="text-danger">*</span>
             </label>
             <select class="form-control select2" style="width: 100%;" name="category_id" required>
-              <option value="">Select Category</option>
+              <option value="">Seleccione una categoría</option>
               @foreach ($categories as $item)
               <option value={{ $item->id }}
                 {{ $product->category_id == $item->id ? 'selected' : '' }}>
@@ -59,19 +59,19 @@
           </div>
           <div class="mb-3 col-md-6">
             <label for="price" class="form-label">
-              Price
+              Precio
               <span class="text-danger">*</span>
             </label>
             <input type="number" step="0.01" min="0" class="form-control"
-              placeholder="Enter price" name="price" value="{{ old('price',$product->price) }}" required>
+              placeholder="Ingrese el precio" name="price" value="{{ old('price',$product->price) }}" required>
           </div>
           <div class="mb-3 col-md-6">
             <label for="unit_id" class="form-label">
-              Unit
+              Unidad
               <span class="text-danger">*</span>
             </label>
             <select class="form-control" style="width: 100%;" name="unit_id" required>
-              <option value="">Select Unit</option>
+              <option value="">Seleccione una unidad</option>
               @foreach ($units as $item)
               <option value={{ $item->id }}
                 {{ $product->unit_id == $item->id ? 'selected' : '' }}>
@@ -90,37 +90,37 @@
         </div> -->
           <div class="mb-3 col-md-6">
             <label for="discount_type" class="form-label">
-              Discount Type
+              Tipo de descuento
             </label>
             <select class="form-control form-select" name="discount_type">
-              <option value="">Select Discount Type</option>
+              <option value="">Seleccione un tipo de descuento</option>
               <option value="fixed" {{ $product->discount_type == 'fixed' ? 'selected' : '' }}>
-                Fixed
+                Fijo
               </option>
               <option value="percentage"
                 {{ $product->discount_type  == 'percentage' ? 'selected' : '' }}>
-                Percentage
+                Porcentaje
               </option>
             </select>
           </div>
           <div class="mb-3 col-md-6">
             <label for="discount_value" class="form-label">
-              Discount Amount
+              Valor del descuento
             </label>
             <input type="number" step="0.01" min="0" class="form-control"
-              placeholder="Enter discount" name="discount" value="{{ old('discount',$product->discount) }}">
+              placeholder="Ingrese el descuento" name="discount" value="{{ old('discount',$product->discount) }}">
           </div>
           <div class="mb-3 col-md-6">
             <label for="purchase_price" class="form-label">
-              Purchase Price
+              Precio de compra
               <span class="text-danger">*</span>
             </label>
             <input type="number" step="0.01" min="0" class="form-control"
-              placeholder="Enter purchase Price" name="purchase_price" value="{{ old('purchase_price',$product->purchase_price) }}" required>
+              placeholder="Ingrese el precio de compra" name="purchase_price" value="{{ old('purchase_price',$product->purchase_price) }}" required>
           </div>
           <div class="mb-3 col-md-6">
             <label for="thumbnailInput" class="form-label">
-              Image
+              Imagen
             </label>
             <div class="image-upload-container" id="imageUploadContainer">
               <input type="file" class="form-control" name="product_image" id="thumbnailInput" accept="image/*" style="display: none;">
@@ -137,18 +137,18 @@
 
           <div class="mb-3 col-md-12">
             <label for="description" class="form-label">
-              Description
+              Descripción
             </label>
-            <textarea class="form-control" placeholder="Enter description" name="description">{{ old('description',$product->description) }}</textarea>
+            <textarea class="form-control" placeholder="Ingrese la descripción" name="description">{{ old('description',$product->description) }}</textarea>
           </div>
 
           <div class="mb-3 col-md-6">
             <label for="expire_date" class="form-label">
-              Expire date
+              Fecha de expiración
             </label>
 
             <div class="input-group date" id="reservationdate" data-target-input="nearest">
-              <input type="text" placeholder="Enter product expire date" class="form-control datetimepicker-input" data-target="#reservationdate" name="expire_date" value="{{ old('expire_date',$product->expire_date) }}" />
+              <input type="text" placeholder="Ingrese la fecha de expiración" class="form-control datetimepicker-input" data-target="#reservationdate" name="expire_date" value="{{ old('expire_date',$product->expire_date) }}" />
               <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
                 <div class="input-group-text"><i class="fa fa-calendar"></i></div>
               </div>
@@ -160,14 +160,14 @@
               <input class="form-check-input" type="checkbox" name="status" id="active"
                 value="1" @if($product->status==1) checked @endif>
               <label class="form-check-label" for="active">
-                Active
+                Activo
               </label>
             </div>
           </div>
         </div>
         <div class="row">
           <div class="col-md-6">
-            <button type="submit" class="btn bg-gradient-primary">Update</button>
+            <button type="submit" class="btn bg-gradient-primary">Actualizar</button>
           </div>
         </div>
       </div>

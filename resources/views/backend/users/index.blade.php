@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'User Management')
+@section('title', 'Gestión de Usuarios')
 
 @section('content')
 <div class="card">
@@ -8,7 +8,7 @@
     <div class="mt-n5 mb-3 d-flex justify-content-end">
         <a href="{{ route('backend.admin.user.create') }}" class="btn bg-gradient-primary">
             <i class="fas fa-plus-circle"></i>
-            Add New
+            Agregar Nuevo
         </a>
     </div>
     @endcan
@@ -20,14 +20,12 @@
                         <thead>
                             <tr>
                                 <th data-orderable="false">#</th>
-                                <th>Name</th>
-                                <th>Email</th>
-                                <th>Role</th>
-                                <th>Created</th>
-                                <th>Status</th>
-                                <th data-orderable="false">
-                                    Action
-                                </th>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Rol</th>
+                                <th>Creado</th>
+                                <th>Estado</th>
+                                <th data-orderable="false">Acciones</th>
                             </tr>
                         </thead>
                     </table>
@@ -45,40 +43,18 @@
             processing: true,
             serverSide: true,
             ordering: true,
-            order: [
-                [1, 'asc']
-            ],
+            order: [[1, 'asc']],
             ajax: {
                 url: "{{ route('backend.admin.users') }}"
             },
-
-            columns: [{
-                    data: 'thumb',
-                    name: 'thumb',
-                }, {
-                    data: 'name',
-                    name: 'name'
-                },
-                {
-                    data: 'email',
-                    name: 'email'
-                },
-                {
-                    data: 'roles',
-                    name: 'roles'
-                },
-                {
-                    data: 'created',
-                    name: 'created'
-                },
-                {
-                    data: 'suspend',
-                    name: 'ststus'
-                },
-                {
-                    data: 'action',
-                    name: 'action'
-                },
+            columns: [
+                { data: 'thumb', name: 'thumb' },
+                { data: 'name', name: 'name' },
+                { data: 'email', name: 'email' },
+                { data: 'roles', name: 'roles' },
+                { data: 'created', name: 'created' },
+                { data: 'suspend', name: 'ststus' },
+                { data: 'action', name: 'action' },
             ]
         });
     });

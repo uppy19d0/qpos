@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'Customers')
+@section('title', 'Clientes')
 
 @section('content')
 <div class="card">
@@ -8,7 +8,7 @@
   <div class="mt-n5 mb-3 d-flex justify-content-end">
     <a href="{{ route('backend.admin.customers.create') }}" class="btn bg-gradient-primary">
       <i class="fas fa-plus-circle"></i>
-      Add New
+      Agregar nuevo
     </a>
   </div>
   @endcan
@@ -20,12 +20,12 @@
             <thead>
               <tr>
                 <th data-orderable="false">#</th>
-                <th>Name</th>
-                <th>Phone</th>
-                <th>Address</th>
-                <th>Created</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Dirección</th>
+                <th>Creado</th>
                 <th data-orderable="false">
-                  Action
+                  Acción
                 </th>
               </tr>
             </thead>
@@ -37,7 +37,6 @@
 </div>
 @endsection
 
-
 @push('script')
 <script type="text/javascript">
   $(function() {
@@ -45,38 +44,21 @@
       processing: true,
       serverSide: true,
       ordering: true,
-      order: [
-        [1, 'asc']
-      ],
+      order: [[1, 'asc']],
       ajax: {
         url: "{{ route('backend.admin.customers.index') }}"
       },
-
-      columns: [{
-          data: 'DT_RowIndex',
-          name: 'DT_RowIndex'
-        },
-        {
-          data: 'name',
-          name: 'name'
-        },
-        {
-          data: 'phone',
-          name: 'phone'
-        },
-        {
-          data: 'address',
-          name: 'address'
-        },
-        {
-          data: 'created_at',
-          name: 'created_at'
-        },
-        {
-          data: 'action',
-          name: 'action'
-        },
-      ]
+      columns: [
+        { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+        { data: 'name', name: 'name' },
+        { data: 'phone', name: 'phone' },
+        { data: 'address', name: 'address' },
+        { data: 'created_at', name: 'created_at' },
+        { data: 'action', name: 'action' },
+      ],
+      language: {
+        url: "//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json"
+      }
     });
   });
 </script>

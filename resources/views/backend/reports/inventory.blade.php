@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'Inventory Report')
+@section('title', 'Reporte de Inventario')
 
 @section('content')
 <div class="card">
@@ -12,10 +12,10 @@
             <thead>
               <tr>
                 <th data-orderable="false">#</th>
-                <th>Name</th>
+                <th>Nombre</th>
                 <th>SKU</th>
-                <th>Price</th>
-                <th>Stock</th>
+                <th>Precio</th>
+                <th>Cantidad en inventario</th>
               </tr>
             </thead>
           </table>
@@ -60,7 +60,7 @@
       ],
       lengthMenu: [
         [10, 25, 50, 100, -1],
-        [10, 25, 50, 100, "All"]
+        [10, 25, 50, 100, "Todo"]
       ],
       ajax: {
         url: "{{ route('backend.admin.inventory.report') }}"
@@ -89,17 +89,17 @@
       dom: 'lBfrtip', // Enables the buttons
       buttons: [{
           extend: 'excel',
-          text: 'Export to Excel',
+          text: 'Exportar a Excel',
           className: 'btn'
         },
         {
           extend: 'pdf',
-          text: 'Export to PDF',
+          text: 'Exportar a PDF',
           className: 'btn'
         },
         {
           extend: 'print',
-          text: 'Print',
+          text: 'Imprimir',
           className: 'btn'
         }
       ],
