@@ -78,10 +78,10 @@ export default function Cart({ carts, setCartUpdated, cartUpdated }) {
                             <table className="table table-striped">
                                 <thead>
                                     <tr className="text-center">
-                                        <th>Name</th>
-                                        <th>Quantity</th>
+                                        <th>Nombre</th>
+                                        <th>Cantidad</th>
                                         <th></th>
-                                        <th>Price</th>
+                                        <th>Precio</th>
                                         <th>Total</th>
                                     </tr>
                                 </thead>

@@ -152,9 +152,9 @@ export default function Pos() {
             return;
         }
         Swal.fire({
-            title: "Are you sure you want to delete Cart?",
+            title: "¿Estás seguro de vaciar el carrito?",
             showDenyButton: true,
-            confirmButtonText: "Yes",
+            confirmButtonText: "Sí",
             denyButtonText: "No",
             customClass: {
                 actions: "my-actions",
@@ -185,13 +185,13 @@ export default function Pos() {
             return;
         }
         if (!customerId) {
-            toast.error("Please select customer");
+            toast.error("Por favor, seleccione un cliente");
             return;
         }
         Swal.fire({
-            title: `Are you sure you want to complete this order? <br>Due: ${due}`,
+            title: `¿Estás seguro de completar esta orden? <br>Deuda: ${due}`,
             showDenyButton: true,
-            confirmButtonText: "Yes",
+            confirmButtonText: "Sí",
             denyButtonText: "No",
             customClass: {
                 actions: "my-actions",
@@ -277,12 +277,12 @@ export default function Pos() {
                                         </div>
                                     </div>
                                     <div className="row text-bold mb-1">
-                                        <div className="col">Discount:</div>
+                                        <div className="col">Descuento:</div>
                                         <div className="col text-right mr-2">
                                             <input
                                                 type="number"
                                                 className="form-control form-control-sm"
-                                                placeholder="Enter discount"
+                                                placeholder="Ingrese descuento"
                                                 min={0}
                                                 disabled={total <= 0}
                                                 value={orderDiscount}
@@ -303,7 +303,7 @@ export default function Pos() {
                                     </div>
                                     <div className="row text-bold mb-1">
                                         <div className="col">
-                                            Apply Fractional Discount:
+                                            Aplicar Descuento Decimal:
                                         </div>
                                         <div className="col text-right mr-2">
                                             <input
@@ -372,7 +372,7 @@ export default function Pos() {
                                         type="button"
                                         className="btn bg-gradient-danger btn-block text-white text-bold"
                                     >
-                                        Clear Cart
+                                        Vaciar Carrito
                                     </button>
                                 </div>
                                 <div className="col">
@@ -399,7 +399,7 @@ export default function Pos() {
                                     <input
                                         type="text"
                                         className="form-control"
-                                        placeholder="Enter Product Barcode"
+                                        placeholder="Buscar Producto por Codigo de Barras"
                                         value={searchBarcode}
                                         autoFocus
                                         onChange={(e) =>
@@ -411,7 +411,7 @@ export default function Pos() {
                                     <input
                                         type="text"
                                         className="form-control"
-                                        placeholder="Enter Product Name"
+                                        placeholder="Buscar Producto"
                                         value={searchQuery}
                                         onChange={(e) =>
                                             setSearchQuery(e.target.value)
@@ -460,7 +460,7 @@ export default function Pos() {
                             </div>
                             {loading && (
                                 <div className="loading-more">
-                                    Loading more...
+                                    Cargando más...
                                 </div>
                             )}
                         </div>
