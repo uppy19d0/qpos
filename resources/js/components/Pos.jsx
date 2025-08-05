@@ -44,7 +44,7 @@ export default function Pos() {
                 }
                 setTotalPages(productsData.meta.last_page); // Get total pages
             } catch (error) {
-                console.error("Error fetching products:", error);
+                console.error("Error al recuperar productos:", error);
             } finally {
                 setLoading(false); // Set loading to false
             }
@@ -58,7 +58,7 @@ export default function Pos() {
             setProducts(productsData.data);
             setTotalPages(productsData.meta.last_page); // Get total pages
         } catch (error) {
-            console.error("Error fetching products:", error);
+            console.error("Error al recuperar productos:", error);
         }
     }, []);
     useEffect(() => {
@@ -73,7 +73,7 @@ export default function Pos() {
             setUpdateTotal(data?.total - orderDiscount);
             setCarts(data?.carts);
         } catch (error) {
-            console.error("Error fetching carts:", error);
+            console.error("Error al recuperar carros:", error);
         }
     };
 
@@ -333,12 +333,12 @@ export default function Pos() {
                                         </div>
                                     </div>
                                     <div className="row text-bold mb-1">
-                                        <div className="col">Paid:</div>
+                                        <div className="col">Pagado:</div>
                                         <div className="col text-right mr-2">
                                             <input
                                                 type="number"
                                                 className="form-control form-control-sm"
-                                                placeholder="Enter paid"
+                                                placeholder="Ingrese pagado"
                                                 min={0}
                                                 disabled={total <= 0}
                                                 value={paid}
@@ -358,7 +358,7 @@ export default function Pos() {
                                         </div>
                                     </div>
                                     <div className="row text-bold">
-                                        <div className="col">Due:</div>
+                                        <div className="col">Deuda:</div>
                                         <div className="col text-right mr-2">
                                             {due}
                                         </div>
@@ -383,7 +383,7 @@ export default function Pos() {
                                         type="button"
                                         className="btn bg-gradient-primary btn-block text-white text-bold"
                                     >
-                                        Checkout
+                                        Finalizar compra
                                     </button>
                                 </div>
                             </div>
@@ -448,7 +448,7 @@ export default function Pos() {
                                                         {product.quantity})
                                                     </p>
                                                     <p>
-                                                        Price:{" "}
+                                                        Precio:{" "}
                                                         {
                                                             product?.discounted_price
                                                         }

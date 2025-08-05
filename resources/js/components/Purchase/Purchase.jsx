@@ -332,7 +332,7 @@ export default function Purchase() {
                                     <DatePicker
                                         name="date"
                                         className="form-control"
-                                        placeholderText="Enter purchase date"
+                                        placeholderText="Ingrese fecha de compra"
                                         selected={date}
                                         dateFormat="yyyy-MM-dd"
                                         onChange={(date) => {
@@ -378,7 +378,7 @@ export default function Purchase() {
                                     onChange={(e) =>
                                         setSearchTerm(e.target.value)
                                     }
-                                    placeholder="Enter product barcode/name"
+                                    placeholder="Ingrese barcode/nombre del producto"
                                 />
                                 <button
                                     className="btn bg-gradient-primary ml-2"
@@ -422,12 +422,12 @@ export default function Purchase() {
                                     <thead>
                                         <tr>
                                             <th>#</th>
-                                            <th>Product Name</th>
-                                            <th>Purchase Price</th>
-                                            <th>Current Stock</th>
-                                            <th>Qty</th>
+                                            <th>Nombre del Producto</th>
+                                            <th>Precio de Compra</th>
+                                            <th>Stock Actual</th>
+                                            <th>Cantidad</th>
                                             <th>Sub Total</th>
-                                            <th>Action</th>
+                                            <th>Acción</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -480,7 +480,7 @@ export default function Purchase() {
                                                             )
                                                         }
                                                     >
-                                                        Delete
+                                                        Eliminar
                                                     </button>
                                                 </td>
                                             </tr>
@@ -502,25 +502,25 @@ export default function Purchase() {
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <th>Tax:</th>
+                                                <th>ITBIS:</th>
                                                 <td className="text-right">
                                                     {totals.tax.toFixed(2)}
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <th>Discount:</th>
+                                                <th>Descuento:</th>
                                                 <td className="text-right">
                                                     {totals.discount.toFixed(2)}
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <th>Shipping:</th>
+                                                <th>Envio:</th>
                                                 <td className="text-right">
                                                     {totals.shipping.toFixed(2)}
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <th>Grand Total:</th>
+                                                <th>Total a pagar:</th>
                                                 <td className="text-right">
                                                     {totals.grandTotal.toFixed(
                                                         2
@@ -539,7 +539,7 @@ export default function Purchase() {
                         <div className="row">
                             <div className="mb-3 col-md-4">
                                 <label htmlFor="tax" className="form-label">
-                                    Tax
+                                    ITBIS
                                 </label>
                                 <input
                                     type="number"
@@ -549,7 +549,7 @@ export default function Purchase() {
                                     onChange={(e) =>
                                         setTax(parseFloat(e.target.value) || 0)
                                     }
-                                    placeholder="Enter tax"
+                                    placeholder="Ingrese ITBIS"
                                     name="tax"
                                     required
                                 />
@@ -559,7 +559,7 @@ export default function Purchase() {
                                     htmlFor="discount"
                                     className="form-label"
                                 >
-                                    Discount
+                                    Descuento
                                 </label>
                                 <input
                                     type="number"
@@ -571,7 +571,7 @@ export default function Purchase() {
                                             parseFloat(e.target.value) || 0
                                         )
                                     }
-                                    placeholder="Enter discount"
+                                    placeholder="Ingrese descuento"
                                     name="discount"
                                     required
                                 />
@@ -581,7 +581,7 @@ export default function Purchase() {
                                     htmlFor="shipping"
                                     className="form-label"
                                 >
-                                    Shipping Charge
+                                    Envio
                                 </label>
                                 <input
                                     type="number"
@@ -593,7 +593,7 @@ export default function Purchase() {
                                             parseFloat(e.target.value) || 0
                                         )
                                     }
-                                    placeholder="Enter shipping"
+                                    placeholder="Ingrese envio"
                                     name="shipping"
                                     required
                                 />
@@ -606,7 +606,7 @@ export default function Purchase() {
                     className="btn btn-md bg-gradient-primary"
                     onClick={handleSubmit}
                 >
-                    Create
+                    Guardar
                 </button>
             </div>
 
